@@ -1,0 +1,38 @@
+[project]
+name = "project-name"
+description = "Calculations for Project Name"
+
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "forallpeople",
+    "ipython",
+    "ipykernel<7",
+    "jupyter",
+    "matplotlib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "pandas-stubs",
+    "PyniteFEA[all]",
+    "sectionproperties",
+    "scipy",
+    "sympy",
+    # local packages
+    "handcalcs",
+    "structural_tools",
+]
+
+[tool.uv.sources]
+structural_tools = { path = "../dev/structural_tools", editable = true }
+handcalcs = { path = "../dev/handcalcs", editable = true }
+
+[dependency-groups]
+dev = ["mypy", "ruff"]
+
+[tool.ruff.lint]
+ignore = ["F821"]
+
+[tool.ruff]
+line-length = 120
